@@ -2,7 +2,7 @@
 {
     'name': "Odoo Module Installer from Zip | Upload & Install Addon ZIP",
 
-    'summary': "Upload an Odoo module ZIP from the backend, validate structure, extract to addons path, then install or upgrade — no SSH required.",
+    'summary': "Easy to use for non-tech person: upload an Odoo module ZIP from the backend, validate, extract, and install — no SSH required.",
 
     'description': """
 Odoo Module Installer from Zip
@@ -20,14 +20,23 @@ Key features
 * Install or upgrade via Apps (ir.module.module)
 * Install history / audit trail
 * Admin-only security
+* Easy for non-tech / first-time Odoo users
+* Handholding support for 3-5 module installs (email / guided setup)
 
 Use cases
 ---------
 * Install purchased Apps Store ZIPs on Odoo.sh / VPS without SSH
 * Deploy custom modules for clients from a zip package
 * Quickly test private modules on staging
+* Get personal help installing your first 3-5 modules
 
 Technical name: sm_module_zip_installer
+
+Support
+-------
+Email: developer.lifetips@gmail.com
+Website: https://extension.mybroadcast.online
+Handholding: 3-5 module installs included with license
     """,
 
     'author': "Solutions Master",
@@ -36,6 +45,8 @@ Technical name: sm_module_zip_installer
     'category': 'Extra Tools',
     'version': '19.0.1.0.0',
     'license': 'LGPL-3',
+    'price': 20.00,
+    'currency': 'USD',
 
     'depends': ['base', 'web'],
 
@@ -47,7 +58,12 @@ Technical name: sm_module_zip_installer
     ],
 
     'images': [
+        'static/description/main_screenshot.png',
         'static/description/banner.png',
+        'static/description/cover.png',
+        'static/description/product_overview.png',
+        'static/description/screenshot_upload.png',
+        'static/description/screenshot_history.png',
     ],
 
     'installable': True,
