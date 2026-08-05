@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_module_zip_wizard_form" model="ir.ui.view">
+        <field name="name">module.zip.wizard.form</field>
+        <field name="model">module.zip.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Install Module from ZIP">
+                <sheet>
+                    <div class="oe_title">
+                        <h1>Install Module from ZIP</h1>
+                    </div>
+                    <group>
+                        <field name="zip_file" filename="zip_filename"/>
+                        <field name="zip_filename" invisible="1"/>
+                        <field name="auto_install"/>
+                        <field name="force_overwrite"/>
+                    </group>
+                    <group string="Result" invisible="not note">
+                        <field name="note" nolabel="1"/>
+                    </group>
+                </sheet>
+                <footer>
+                    <button name="action_install_from_zip"
+                            type="object"
+                            string="Upload &amp; Install"
+                            class="btn-primary"/>
+                    <button string="Cancel" special="cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_module_zip_wizard" model="ir.actions.act_window">
+        <field name="name">Install from ZIP</field>
+        <field name="res_model">module.zip.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

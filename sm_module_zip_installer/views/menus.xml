@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_module_zip_root"
+              name="Module ZIP Installer"
+              parent="base.menu_management"
+              sequence="90"/>
+
+    <menuitem id="menu_module_zip_wizard"
+              name="Install from ZIP"
+              parent="menu_module_zip_root"
+              action="action_module_zip_wizard"
+              sequence="10"/>
+
+    <menuitem id="menu_module_zip_history"
+              name="Install History"
+              parent="menu_module_zip_root"
+              action="action_module_zip_history"
+              sequence="20"/>
+</odoo>
