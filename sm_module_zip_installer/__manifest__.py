@@ -43,19 +43,31 @@ Handholding: 3-5 module installs included with license
     'website': "https://extension.mybroadcast.online",
     'support': "developer.lifetips@gmail.com",
     'category': 'Extra Tools',
-    'version': '19.0.1.0.0',
+    'version': '19.0.1.0.1',
     'license': 'LGPL-3',
     'price': 20.00,
     'currency': 'USD',
 
-    'depends': ['base', 'web'],
+    'depends': ['base', 'web', 'mail'],
 
     'data': [
         'security/ir.model.access.csv',
         'views/module_zip_history_views.xml',
         'views/module_zip_wizard_views.xml',
+        'views/module_zip_contact_views.xml',
         'views/menus.xml',
     ],
+    'demo': [
+        'data/demo_history.xml',
+    ],
+
+    'assets': {
+        'web.assets_backend': [
+            'sm_module_zip_installer/static/src/scss/module_zip_installer.scss',
+            'sm_module_zip_installer/static/src/js/module_zip_history_list.js',
+            'sm_module_zip_installer/static/src/xml/module_zip_history_list.xml',
+        ],
+    },
 
     'images': [
         'static/description/main_screenshot.png',

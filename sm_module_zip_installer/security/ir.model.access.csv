@@ -1,3 +1,4 @@
 id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
 access_module_zip_history_admin,module.zip.history admin,model_module_zip_history,base.group_system,1,1,1,1
 access_module_zip_wizard_admin,module.zip.wizard admin,model_module_zip_wizard,base.group_system,1,1,1,1
+access_module_zip_contact_admin,module.zip.contact admin,model_module_zip_contact,base.group_system,1,1,1,1

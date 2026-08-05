@@ -1,0 +1,220 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_module_zip_contact_form" model="ir.ui.view">
+        <field name="name">module.zip.contact.form</field>
+        <field name="model">module.zip.contact</field>
+        <field name="arch" type="xml">
+            <form string="Contact &amp; Support" create="0" delete="0" class="o_module_zip_contact_form">
+                <sheet>
+                    <field name="section" widget="radio" options="{'horizontal': true}"/>
+
+                    <!-- CONTACT US -->
+                    <div invisible="section != 'contact'" class="o_mz_panel">
+                        <div class="o_mz_hero">
+                            <div class="o_mz_hero_icon"><i class="fa fa-envelope-o"/></div>
+                            <div>
+                                <h1>Contact Us</h1>
+                                <p>Questions about Module ZIP Installer, setup, or handholding for 3–5 installs? Reach us anytime.</p>
+                            </div>
+                        </div>
+
+                        <div class="o_mz_contact_grid">
+                            <div class="o_mz_contact_card">
+                                <div class="o_mz_contact_label">Author</div>
+                                <div class="o_mz_contact_value">
+                                    <field name="company_name" readonly="1" nolabel="1"/>
+                                </div>
+                            </div>
+                            <div class="o_mz_contact_card">
+                                <div class="o_mz_contact_label">Email</div>
+                                <div class="o_mz_contact_value">
+                                    <a href="mailto:developer.lifetips@gmail.com?subject=Module%20ZIP%20Installer%20Support"
+                                       class="o_mz_link">
+                                        developer.lifetips@gmail.com
+                                    </a>
+                                    <field name="support_email" invisible="1"/>
+                                </div>
+                            </div>
+                            <div class="o_mz_contact_card">
+                                <div class="o_mz_contact_label">Website</div>
+                                <div class="o_mz_contact_value">
+                                    <a href="https://extension.mybroadcast.online"
+                                       target="_blank"
+                                       class="o_mz_link">
+                                        extension.mybroadcast.online
+                                    </a>
+                                    <field name="website" invisible="1"/>
+                                </div>
+                            </div>
+                            <div class="o_mz_contact_card">
+                                <div class="o_mz_contact_label">Scan to email</div>
+                                <div class="o_mz_contact_value text-center">
+                                    <img src="/sm_module_zip_installer/static/description/contact_qr.png"
+                                         alt="Contact QR"
+                                         class="o_mz_qr"/>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- HELP -->
+                    <div invisible="section != 'help'" class="o_mz_panel">
+                        <div class="o_mz_hero">
+                            <div class="o_mz_hero_icon"><i class="fa fa-life-ring"/></div>
+                            <div>
+                                <h1>Help</h1>
+                                <p>Send a support request. We reply by email — included with your license.</p>
+                            </div>
+                        </div>
+
+                        <div class="o_mz_help_tips">
+                            <strong>Quick tips</strong>
+                            <ul>
+                                <li>ZIP must contain one root folder with <code>__manifest__.py</code>.</li>
+                                <li>Use <b>Add Module</b> / <b>Add ZIP</b> from ZIP Install History.</li>
+                                <li>You need Administration / Settings rights to install modules.</li>
+                            </ul>
+                        </div>
+
+                        <group string="Support request">
+                            <group>
+                                <field name="help_name"/>
+                                <field name="help_email" required="section == 'help'"/>
+                            </group>
+                            <group>
+                                <field name="help_subject"/>
+                            </group>
+                        </group>
+                        <group>
+                            <field name="help_message" placeholder="Describe your issue or question..." nolabel="0"/>
+                        </group>
+                        <div class="mt-2">
+                            <button name="action_submit_help"
+                                    type="object"
+                                    string="Send Support Email"
+                                    class="btn-primary"
+                                    icon="fa-paper-plane"/>
+                        </div>
+                    </div>
+
+                    <!-- PRIVACY & TERMS -->
+                    <div invisible="section != 'privacy'" class="o_mz_panel">
+                        <div class="o_mz_hero">
+                            <div class="o_mz_hero_icon"><i class="fa fa-shield"/></div>
+                            <div>
+                                <h1>Privacy &amp; Terms</h1>
+                                <p>How we handle your data and what the license covers.</p>
+                            </div>
+                        </div>
+
+                        <div class="o_mz_legal_block">
+                            <h3>Privacy</h3>
+                            <ul>
+                                <li>Module ZIP files and install history stay on <strong>your Odoo database / server</strong>.</li>
+                                <li>We do not collect usage analytics from this module by default.</li>
+                                <li>If you email support, we use your message only to help with setup or bugs.</li>
+                                <li>Contact: <a href="mailto:developer.lifetips@gmail.com" class="o_mz_link">developer.lifetips@gmail.com</a></li>
+                            </ul>
+                        </div>
+
+                        <div class="o_mz_legal_block">
+                            <h3>Terms of use</h3>
+                            <ul>
+                                <li>Licensed under <strong>LGPL-3</strong> as declared in the module manifest.</li>
+                                <li>You may use the module in commercial Odoo deployments.</li>
+                                <li>Installing third-party ZIPs is your responsibility — only install packages you trust.</li>
+                                <li>Handholding for 3–5 module installs is included with the Apps Store purchase (email support).</li>
+                                <li>No warranty — provided “as is” to the extent permitted by law.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- OUR OTHER PRODUCTS -->
+                    <div invisible="section != 'products'" class="o_mz_panel">
+                        <div class="o_mz_hero">
+                            <div class="o_mz_hero_icon"><i class="fa fa-th-large"/></div>
+                            <div>
+                                <h1>Our Other Products</h1>
+                                <p>More Solutions Master apps for Odoo — calling and clean contacts.</p>
+                            </div>
+                        </div>
+
+                        <div class="o_mz_products">
+                            <div class="o_mz_product_card">
+                                <img src="/sm_module_zip_installer/static/description/products/twilio_dialer.png"
+                                     alt="Twilio Dialer"
+                                     class="o_mz_product_img"/>
+                                <div class="o_mz_product_body">
+                                    <h3>Twilio Dialer</h3>
+                                    <p>VoIP softphone, auto dialer, click-to-call, recording &amp; CRM call logs inside Odoo.</p>
+                                    <a href="https://apps.odoo.com/apps/modules/browse?search=Twilio+Dialer+Solutions+Master"
+                                       target="_blank"
+                                       role="button"
+                                       class="btn btn-primary btn-sm">
+                                        View on Apps Store
+                                    </a>
+                                    <a href="https://github.com/Hasnen-mr/oddo-twilio"
+                                       target="_blank"
+                                       role="button"
+                                       class="btn btn-secondary btn-sm ms-1">
+                                        GitHub
+                                    </a>
+                                </div>
+                            </div>
+
+                            <div class="o_mz_product_card">
+                                <img src="/sm_module_zip_installer/static/description/products/duplicate_contact.png"
+                                     alt="Duplicate Contact"
+                                     class="o_mz_product_img"/>
+                                <div class="o_mz_product_body">
+                                    <h3>Smart Duplicate Contact Manager</h3>
+                                    <p>Find and merge duplicate partners with fuzzy matching — keep CRM data clean.</p>
+                                    <a href="https://apps.odoo.com/apps/modules/browse?search=Smart+Duplicate+Contact+Manager"
+                                       target="_blank"
+                                       role="button"
+                                       class="btn btn-primary btn-sm">
+                                        View on Apps Store
+                                    </a>
+                                    <a href="https://extension.mybroadcast.online"
+                                       target="_blank"
+                                       role="button"
+                                       class="btn btn-secondary btn-sm ms-1">
+                                        Website
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_module_zip_contact" model="ir.actions.server">
+        <field name="name">Contact Us</field>
+        <field name="model_id" ref="model_module_zip_contact"/>
+        <field name="state">code</field>
+        <field name="code">action = model.action_open('contact')</field>
+    </record>
+
+    <record id="action_module_zip_help" model="ir.actions.server">
+        <field name="name">Help</field>
+        <field name="model_id" ref="model_module_zip_contact"/>
+        <field name="state">code</field>
+        <field name="code">action = model.action_open('help')</field>
+    </record>
+
+    <record id="action_module_zip_privacy" model="ir.actions.server">
+        <field name="name">Privacy &amp; Terms</field>
+        <field name="model_id" ref="model_module_zip_contact"/>
+        <field name="state">code</field>
+        <field name="code">action = model.action_open('privacy')</field>
+    </record>
+
+    <record id="action_module_zip_products" model="ir.actions.server">
+        <field name="name">Our Other Products</field>
+        <field name="model_id" ref="model_module_zip_contact"/>
+        <field name="state">code</field>
+        <field name="code">action = model.action_open('products')</field>
+    </record>
+</odoo>

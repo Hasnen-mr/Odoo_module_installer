@@ -9,18 +9,18 @@ _logger = logging.getLogger(__name__)
 
 class ModuleZipWizard(models.TransientModel):
     _name = 'module.zip.wizard'
-    _description = 'Install Odoo Module from ZIP'
+    _description = 'Install Module from ZIP'
 
-    zip_file = fields.Binary(string='Module ZIP', required=True)
+    zip_file = fields.Binary(string='ZIP File', required=True)
     zip_filename = fields.Char(string='Filename')
     auto_install = fields.Boolean(
-        string='Install / Upgrade after extract',
+        string='Install after extract',
         default=True,
-        help='If enabled, update the Apps list and install or upgrade the module.',
+        help='Update the Apps list and install or upgrade the module after extraction.',
     )
     force_overwrite = fields.Boolean(
-        string='Overwrite existing folder',
-        default=False,
+        string='Overwrite existing',
+        default=True,
         help='Replace an existing module folder with the same technical name.',
     )
     note = fields.Text(string='Notes', readonly=True)
@@ -28,35 +28,23 @@ class ModuleZipWizard(models.TransientModel):
     def action_install_from_zip(self):
         self.ensure_one()
         if not self.zip_file:
-            raise UserError(_('Please upload a ZIP file.'))
+            raise UserError(_('Please select a ZIP file containing the Odoo module to install.'))
 
-        # Placeholder flow — full extract/install logic comes next.
-        # Expected steps:
-        # 1) Decode ZIP bytes
-        # 2) Validate single root module folder + __manifest__.py
-        # 3) Extract into addons path
-        # 4) Update module list
-        # 5) button_immediate_install / button_immediate_upgrade
-        # 6) Write module.zip.history
-
+        # Placeholder — full validate/extract/install comes next.
+        module_name = (self.zip_filename or 'unknown').replace('.zip', '').strip() or 'unknown'
         history = self.env['module.zip.history'].create({
-            'name': self.zip_filename or 'unknown.zip',
+            'name': module_name,
             'zip_filename': self.zip_filename,
             'state': 'uploaded',
-            'message': 'ZIP uploaded. Extract & install logic not implemented yet.',
+            'install_date': fields.Datetime.now(),
+            'message': _('ZIP uploaded. Extract & install logic not implemented yet.'),
         })
 
-        self.note = _(
-            'ZIP received: %(filename)s\n'
-            'History record #%(id)s created.\n'
-            'Next: implement validate → extract → install.',
-            filename=self.zip_filename or 'unknown.zip',
-            id=history.id,
-        )
         return {
             'type': 'ir.actions.act_window',
+            'name': _('ZIP Install History'),
             'res_model': 'module.zip.history',
-            'res_id': history.id,
-            'view_mode': 'form',
+            'view_mode': 'list,form',
+            'domain': [('id', '=', history.id)],
             'target': 'current',
         }

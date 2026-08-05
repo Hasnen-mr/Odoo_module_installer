@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="demo_history_1" model="module.zip.history">
+        <field name="name">custom_crm_enhanced</field>
+        <field name="zip_filename">custom_crm_enhanced-16.0.1.0.zip</field>
+        <field name="version">16.0.1.0</field>
+        <field name="state">installed</field>
+        <field name="install_date">2024-05-22 14:35:18</field>
+        <field name="user_id" ref="base.user_admin"/>
+        <field name="message">Demo: installed successfully</field>
+    </record>
+    <record id="demo_history_2" model="module.zip.history">
+        <field name="name">sale_discount_total</field>
+        <field name="zip_filename">sale_discount_total.zip</field>
+        <field name="version">16.0.2.1</field>
+        <field name="state">installed</field>
+        <field name="install_date">2024-05-21 11:02:45</field>
+        <field name="user_id" ref="base.user_admin"/>
+    </record>
+    <record id="demo_history_3" model="module.zip.history">
+        <field name="name">website_sale_wishlist</field>
+        <field name="zip_filename">website_sale_wishlist-16.0.zip</field>
+        <field name="version">16.0.1.2</field>
+        <field name="state">validated</field>
+        <field name="install_date">2024-05-20 16:48:09</field>
+        <field name="user_id" ref="base.user_admin"/>
+    </record>
+    <record id="demo_history_4" model="module.zip.history">
+        <field name="name">hr_attendance_geolocation</field>
+        <field name="zip_filename">hr_attendance_geolocation.zip</field>
+        <field name="version">16.0.1.0</field>
+        <field name="state">installed</field>
+        <field name="install_date">2024-05-19 09:15:33</field>
+        <field name="user_id" ref="base.user_admin"/>
+    </record>
+    <record id="demo_history_5" model="module.zip.history">
+        <field name="name">account_invoice_report_dua</field>
+        <field name="zip_filename">account_invoice_report_dua-16.0.3.0.zip</field>
+        <field name="version">16.0.3.0</field>
+        <field name="state">validated</field>
+        <field name="install_date">2024-05-18 13:27:51</field>
+        <field name="user_id" ref="base.user_admin"/>
+    </record>
+</odoo>

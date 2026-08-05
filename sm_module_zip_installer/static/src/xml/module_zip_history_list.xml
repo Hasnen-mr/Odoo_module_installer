@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="sm_module_zip_installer.ModuleZipHistoryListView.Buttons">
+        <div class="o_list_buttons d-flex gap-1 align-items-baseline" role="toolbar" aria-label="ZIP actions">
+            <button type="button"
+                    class="btn btn-primary o_module_zip_add_btn"
+                    t-on-click="onClickAddZip">
+                <i class="fa fa-plus me-1"/>
+                <t t-esc="addButtonLabel"/>
+            </button>
+        </div>
+        <t t-call="web.ListView.Buttons"/>
+    </t>
+
+</templates>

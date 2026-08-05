@@ -2,18 +2,56 @@
 <odoo>
     <menuitem id="menu_module_zip_root"
               name="Module ZIP Installer"
-              parent="base.menu_management"
-              sequence="90"/>
-
-    <menuitem id="menu_module_zip_wizard"
-              name="Install from ZIP"
-              parent="menu_module_zip_root"
-              action="action_module_zip_wizard"
-              sequence="10"/>
+              web_icon="sm_module_zip_installer,static/description/icon.png"
+              action="action_module_zip_history"
+              groups="base.group_system"
+              sequence="45"/>
 
     <menuitem id="menu_module_zip_history"
-              name="Install History"
+              name="ZIP Install History"
               parent="menu_module_zip_root"
               action="action_module_zip_history"
+              groups="base.group_system"
+              sequence="5"/>
+
+    <menuitem id="menu_module_zip_wizard"
+              name="Install Module from ZIP"
+              parent="menu_module_zip_root"
+              action="action_module_zip_wizard"
+              groups="base.group_system"
+              sequence="10"/>
+
+    <menuitem id="menu_module_zip_support"
+              name="Support"
+              parent="menu_module_zip_root"
+              groups="base.group_system"
+              sequence="80"/>
+
+    <menuitem id="menu_module_zip_contact"
+              name="Contact Us"
+              parent="menu_module_zip_support"
+              action="action_module_zip_contact"
+              groups="base.group_system"
+              sequence="10"/>
+
+    <menuitem id="menu_module_zip_help"
+              name="Help"
+              parent="menu_module_zip_support"
+              action="action_module_zip_help"
+              groups="base.group_system"
               sequence="20"/>
+
+    <menuitem id="menu_module_zip_privacy"
+              name="Privacy &amp; Terms"
+              parent="menu_module_zip_support"
+              action="action_module_zip_privacy"
+              groups="base.group_system"
+              sequence="30"/>
+
+    <menuitem id="menu_module_zip_products"
+              name="Our Other Products"
+              parent="menu_module_zip_support"
+              action="action_module_zip_products"
+              groups="base.group_system"
+              sequence="40"/>
 </odoo>

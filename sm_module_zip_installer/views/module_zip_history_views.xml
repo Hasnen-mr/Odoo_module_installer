@@ -4,14 +4,50 @@
         <field name="name">module.zip.history.list</field>
         <field name="model">module.zip.history</field>
         <field name="arch" type="xml">
-            <list string="ZIP Install History">
-                <field name="create_date"/>
+            <list string="ZIP Install History"
+                  js_class="module_zip_history_list"
+                  create="0"
+                  default_order="install_date desc"
+                  decoration-success="state in ('installed', 'upgraded')"
+                  decoration-info="state in ('validated', 'extracted')"
+                  decoration-warning="state == 'uploaded'"
+                  decoration-danger="state == 'failed'">
+                <field name="install_date" string="Date" optional="show"/>
+                <field name="name" string="Module Name"/>
+                <field name="zip_filename" string="ZIP Filename" optional="show"/>
+                <field name="version" string="Version" optional="show"/>
+                <field name="state" string="Status" widget="badge"
+                         decoration-success="state in ('installed', 'upgraded')"
+                         decoration-info="state in ('validated', 'extracted')"
+                         decoration-warning="state == 'uploaded'"
+                         decoration-danger="state == 'failed'"/>
+                <field name="user_id" string="User" widget="many2one_avatar_user" optional="show"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_module_zip_history_kanban" model="ir.ui.view">
+        <field name="name">module.zip.history.kanban</field>
+        <field name="model">module.zip.history</field>
+        <field name="arch" type="xml">
+            <kanban sample="1" default_group_by="state" class="o_kanban_small_column">
                 <field name="name"/>
                 <field name="zip_filename"/>
                 <field name="version"/>
                 <field name="state"/>
+                <field name="install_date"/>
                 <field name="user_id"/>
-            </list>
+                <templates>
+                    <t t-name="card">
+                        <field name="name" class="fw-bold fs-5"/>
+                        <field name="zip_filename" class="text-muted"/>
+                        <footer>
+                            <field name="version"/>
+                            <field name="install_date"/>
+                        </footer>
+                    </t>
+                </templates>
+            </kanban>
         </field>
     </record>
 
@@ -19,33 +55,91 @@
         <field name="name">module.zip.history.form</field>
         <field name="model">module.zip.history</field>
         <field name="arch" type="xml">
-            <form string="ZIP Install History" create="0">
+            <form string="ZIP Install History" class="o_module_zip_history_form">
                 <header>
-                    <field name="state" widget="statusbar"/>
+                    <field name="state" widget="statusbar"
+                             statusbar_visible="uploaded,validated,extracted,installed"/>
                 </header>
                 <sheet>
+                    <div class="o_zip_banner">
+                        <div>
+                            <h1>
+                                <field name="name" placeholder="module_technical_name" class="text-white"/>
+                            </h1>
+                            <div class="o_zip_meta">
+                                ZIP install record · tracked for audit
+                            </div>
+                        </div>
+                        <div>
+                            <field name="user_id" widget="many2one_avatar_user" readonly="1"/>
+                        </div>
+                    </div>
                     <group>
-                        <group>
-                            <field name="name"/>
+                        <group string="Package">
                             <field name="zip_filename"/>
                             <field name="version"/>
+                            <field name="install_date"/>
                         </group>
-                        <group>
+                        <group string="Target">
                             <field name="user_id"/>
                             <field name="addons_path"/>
                         </group>
                     </group>
-                    <group string="Log">
-                        <field name="message" nolabel="1"/>
+                    <group string="Install log">
+                        <div class="o_zip_log w-100">
+                            <field name="message" nolabel="1" placeholder="Install log will appear here..."/>
+                        </div>
                     </group>
                 </sheet>
             </form>
         </field>
     </record>
 
+    <record id="view_module_zip_history_search" model="ir.ui.view">
+        <field name="name">module.zip.history.search</field>
+        <field name="model">module.zip.history</field>
+        <field name="arch" type="xml">
+            <search string="ZIP Install History">
+                <field name="name" string="Module"/>
+                <field name="zip_filename"/>
+                <field name="version"/>
+                <field name="user_id"/>
+                <separator/>
+                <filter string="Installed" name="filter_installed" domain="[('state', 'in', ['installed', 'upgraded'])]"/>
+                <filter string="Validated" name="filter_validated" domain="[('state', '=', 'validated')]"/>
+                <filter string="Uploaded" name="filter_uploaded" domain="[('state', '=', 'uploaded')]"/>
+                <filter string="Failed" name="filter_failed" domain="[('state', '=', 'failed')]"/>
+                <separator/>
+                <filter string="My Installs" name="filter_mine" domain="[('user_id', '=', uid)]"/>
+                <filter string="Today" name="filter_today" domain="[('install_date', '&gt;=', context_today().strftime('%Y-%m-%d'))]"/>
+                <group expand="0" string="Group By">
+                    <filter string="Status" name="group_state" context="{'group_by': 'state'}"/>
+                    <filter string="User" name="group_user" context="{'group_by': 'user_id'}"/>
+                    <filter string="Date" name="group_date" context="{'group_by': 'install_date:day'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
     <record id="action_module_zip_history" model="ir.actions.act_window">
-        <field name="name">Install History</field>
+        <field name="name">ZIP Install History</field>
         <field name="res_model">module.zip.history</field>
-        <field name="view_mode">list,form</field>
+        <field name="view_mode">list,kanban,form</field>
+        <field name="search_view_id" ref="view_module_zip_history_search"/>
+        <field name="context">{}</field>
+        <field name="help" type="html">
+            <div class="o_module_zip_empty_state">
+                <div class="o_module_zip_empty_card">
+                    <div class="o_module_zip_empty_icon">
+                        <i class="fa fa-file-archive-o"/>
+                    </div>
+                    <h2>No ZIP installs yet</h2>
+                    <p>
+                        Install your first Odoo module from a ZIP file — no SSH needed.
+                        Click <strong>Add Module</strong> above to get started.
+                    </p>
+                </div>
+            </div>
+        </field>
     </record>
 </odoo>
