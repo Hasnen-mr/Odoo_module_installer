@@ -4,7 +4,7 @@
         <field name="name">module.zip.history.list</field>
         <field name="model">module.zip.history</field>
         <field name="arch" type="xml">
-            <list string="ZIP Install History"
+            <tree string="ZIP Install History"
                   js_class="module_zip_history_list"
                   create="0"
                   default_order="install_date desc"
@@ -22,7 +22,7 @@
                          decoration-warning="state == 'uploaded'"
                          decoration-danger="state == 'failed'"/>
                 <field name="user_id" string="User" widget="many2one_avatar_user" optional="show"/>
-            </list>
+            </tree>
         </field>
     </record>
 
