@@ -43,7 +43,7 @@ Handholding: 3-5 module installs included with license
     'website': "https://extension.mybroadcast.online",
     'support': "developer.lifetips@gmail.com",
     'category': 'Extra Tools',
-    'version': '19.0.1.0.1',
+    'version': '14.0.1.0.1',
     'license': 'LGPL-3',
     'price': 20.00,
     'currency': 'USD',
